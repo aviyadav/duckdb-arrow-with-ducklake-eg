@@ -1,0 +1,17 @@
+[project]
+name = "duckdb-2-vs-polars-2-real-world-tests"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "adbc-driver-postgresql>=1.13.0",
+    "boto3>=1.44.12",
+    "duckdb>=2.0.1",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "psycopg[binary]>=3.3.9",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+    "ruff>=0.17.6",
+    "s3fs>=0.4.2",
+    "sqlalchemy>=2.1.9",
+]
