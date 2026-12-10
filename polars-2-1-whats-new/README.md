@@ -54,6 +54,52 @@ uv run python 06_masked.py
 
 Output: the grouped result shape and the query time (about 0.5s on this data).
 
+### Faster Group-Bys, Spilling Joins, More SQL - example (extended)
+
+```bash
+download_data.sh
+uv run 02_python sql_queries.py
+python 03_encrypt.py
+python 04_join_where_full.py
+python 05_approx_quantile.py
+python 06_masked_numpy.py
+```
+
+
+To compare memory with and without a spill budget (/usr/bin/time -l on macOS, /usr/bin/time -v on Linux):
+
+```bash
+/usr/bin/time -v uv run python 01_groupby.py
+POLARS_OOC_MEMORY_BUDGET_MB=500 /usr/bin/time -v uv run python 01_groupby.py
+```
+
+Add POLARS_OOC_LOG_METRICS=1 to print how much data was written to disk.
+
+To compare the join on 2.1 and 2.2 under a 1 GB memory budget, build the tables once (about 2.3 GB on disk), then run join.py in each environment:
+
+```bash
+uv run python 07_make_trip_tables.py
+POLARS_OOC_MEMORY_BUDGET_MB=1000 /usr/bin/time -v uv run python 08_join.py
+```
+
+To time each quantile method on its own:
+
+```bash
+/usr/bin/time -v uv run python 05_approx_quantile.py exact
+/usr/bin/time -v uv run python 05_approx_quantile.py approx
+```
+
+
+To compare with Polars 1.x, run groupby.py again in an environment with polars==1.44.2.
+
+```bash
+/usr/bin/time -v uv run --with 'polars==2.1.0'  python 05_approx_quantile.py exact
+
+
+/usr/bin/time -v uv run --with 'polars==1.44.2'  python 05_approx_quantile.py exact
+```
+
+
 ## Benchmarks
 
 Two benchmarks time Polars workloads and report the best of 5 runs (the minimum
