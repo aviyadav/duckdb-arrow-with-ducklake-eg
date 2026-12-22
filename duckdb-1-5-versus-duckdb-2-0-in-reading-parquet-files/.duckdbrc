@@ -1,0 +1,3 @@
+SET memory_limit = '16GB';
+SET threads = 8;
+SET temp_directory = 'data/duckdb_tmp';

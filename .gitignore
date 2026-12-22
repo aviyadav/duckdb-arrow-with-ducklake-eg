@@ -1,1 +1,5 @@
 converting-csv-files-to-optimized-parquet/uv.lock
+polars-2-1-whats-new/uv.lock
+polars-2-1-whats-new/.ruff_cache/
+duckdb-1-5-versus-duckdb-2-0-in-reading-parquet-files/data/base_flowlogs_partitioned/year=2024/
+duckdb-1-5-versus-duckdb-2-0-in-reading-parquet-files/data/base_flowlogs_partitioned/year=2025/

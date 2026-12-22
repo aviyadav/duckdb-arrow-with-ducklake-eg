@@ -1,0 +1,11 @@
+[project]
+name = "duckdb-1-5-versus-duckdb-2-0-in-reading-parquet-files"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "duckdb>=2.0.1",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pyarrow>=27.0.0",
+    "python-dotenv>=1.2.4",
+]
