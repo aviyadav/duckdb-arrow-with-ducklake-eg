@@ -2,6 +2,57 @@
 
 A small benchmark harness for measuring DuckDB Parquet scan behaviour — full verification scans, predicate pushdown, and column pruning — over partitioned synthetic AWS VPC flow logs.
 
+### Predicate Pushdown and Column Pruning
+
+Predicate Pushdown and Column Pruning are two query optimization techniques used by DuckDB when reading data, particularly Parquet files.
+
+Both techniques aim to reduce the amount of data DuckDB needs to read and process, thereby significantly improving query performance.
+
+They solve two different problems. Predicate Pushdown reads fewer rows, and Column Pruning reads fewer columns.
+
+#### Predicate Pushdown Example
+I have circa 1.7 billion rows in my AWS VPC Parquet files. When I fire a query like 
+
+```sql
+SELECT *
+FROM read_parquet('flowlogs/*.parquet')
+WHERE action = 'ACCEPT';
+```
+
+Instead of reading all Parquet data, applying the WHERE filter, and returning matching records, DuckDB inspects the metadata, which contains the row group statistics, and skips row groups that cannot match (any groups without ACCEPT), and then returns matching records.
+
+Predicate Pushdown does not guarantee that entire row groups can be skipped. If the data is poorly organized, or the statistics cannot eliminate a row group, DuckDB may still need to read it.
+
+#### Column Pruning Example
+My Parquet files have 16 columns. If my query is:
+
+```sql
+SELECT
+    srcaddr,
+    dstaddr,
+    bytes
+FROM read_parquet('flowlogs/*.parquet');
+```
+
+Without Column Pruning, DuckDB will read all 16 columns, discard the 13 it does not need for the query, and return the three columns it needs.
+
+With Column Pruning, DuckDB reads only the three columns it needs and returns a result. This avoids lots of I/O.
+
+
+#### Even Better
+For best results, combining the two gives better results. With a query like:
+
+```sql
+SELECT
+    srcaddr,
+    dstaddr,
+    SUM(bytes) AS total_bytes
+FROM read_parquet('flowlogs/*.parquet')
+WHERE action = 'ACCEPT'
+GROUP BY srcaddr, dstaddr;
+```
+
+
 ## Project layout
 
 | File | Purpose |
