@@ -1,0 +1,13 @@
+[project]
+name = "predicate-pushdown-and-column-pruning"
+version = "0.1.0"
+description = "Benchmark DuckDB parquet scans, predicate pushdown, and column pruning over partitioned synthetic VPC flow logs."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "duckdb>=2.0.1",
+    "numpy>=2.6.0",
+    "polars>=2.2.0",
+    "pyarrow>=27.0.0",
+    "python-dotenv>=1.2.5",
+]
